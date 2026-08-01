@@ -1,0 +1,50 @@
+Repository licensing
+
+Copyright (c) 2026 Mykhailo Karkachov
+
+This repository uses path-based mixed licensing. A file is licensed according
+to its path, as set out below. The technical-path rules take precedence over
+the general Markdown rule when both could apply.
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+-----------------------------------------------------------------------
+
+CC BY 4.0 applies to:
+
+- docs/**
+- templates/**
+- examples/**
+- every other Markdown file (*.md) that is not inside a path assigned
+  to the MIT License below
+
+The full licence text is in LICENSE-CC-BY-4.0.
+
+When attribution is required, use:
+
+  "SaaS Production Readiness Review" by Mykhailo Karkachov,
+  https://github.com/mkarkachov/saas-production-readiness-review,
+  licensed under CC BY 4.0.
+
+Indicate if changes were made, as required by CC BY 4.0.
+
+MIT License
+-----------------------------------------------------------------------
+
+The MIT License applies to all files under, or at, these paths regardless of
+file extension:
+
+- scripts/**
+- schemas/**
+- .github/**
+- package.json
+- .editorconfig
+- .gitignore
+
+The full licence text and copyright notice are in LICENSE-MIT.
+
+Files not covered
+-----------------------------------------------------------------------
+
+The licence texts and this mapping notice are included to state the applicable
+terms. Any future file not covered by the rules above remains under default
+copyright until this mapping is explicitly updated.

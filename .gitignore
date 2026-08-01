@@ -1,0 +1,58 @@
+# Nothing in this repository should ever contain client material or credentials.
+# These entries are a safety net, not a workflow. Evidence and live deliverables
+# belong outside the repository entirely — see docs/evidence-handling.md.
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials
+credentials.json
+secrets.json
+*.secret
+
+# Working directories that must never be committed
+/evidence/
+/client/
+/clients/
+/engagements/
+/private/
+/scratch/
+/drafts/
+
+# Filled-in deliverables. Copy templates elsewhere; do not work in place.
+/deliverables/
+*-filled.md
+*-draft.md
+
+# Node
+node_modules/
+npm-debug.log*
+.npm/
+
+# Editors and tooling
+.vscode/
+.idea/
+*.swp
+*.swo
+.cursor/
+.aider*
+
+# Operating system
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+
+# Archives and exports, which are how client material usually arrives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.sql
+*.dump

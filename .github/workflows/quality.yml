@@ -1,0 +1,56 @@
+name: quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Least privilege: these checks only read the repository contents.
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Documentation and register checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # actions/checkout v6.0.2, pinned to a verified commit SHA rather than a tag so
+      # the workflow cannot change underneath us.
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan Git history for secrets
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
+
+      # actions/setup-node v6.2.0 (SHA verified). There are no dependencies to install;
+      # this only guarantees a known Node version for the validation scripts.
+      - name: Set up Node.js
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+
+      - name: Markdown structure
+        run: node scripts/check-markdown.mjs
+
+      - name: Internal links
+        run: node scripts/check-links.mjs
+
+      - name: Content policy, placeholders, and secret patterns
+        run: node scripts/check-content.mjs
+
+      - name: Risk register schema and consistency
+        run: node scripts/validate-risk-register.mjs

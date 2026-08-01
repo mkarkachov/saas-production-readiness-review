@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mkarkachov/saas-production-readiness-review/schemas/risk-register.schema.json",
+  "title": "Production readiness review risk register row",
+  "description": "Schema for one row of a risk-register CSV. Each CSV row is validated as an object whose keys are the header columns. Field semantics are documented in docs/finding-data-model.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "finding_id",
+    "title",
+    "status",
+    "review_area",
+    "observation",
+    "evidence_ref",
+    "interpretation",
+    "affected_capability",
+    "likelihood",
+    "impact",
+    "priority",
+    "confidence",
+    "recommended_action",
+    "timing",
+    "effort",
+    "owner",
+    "verification",
+    "limitations"
+  ],
+  "properties": {
+    "finding_id": {
+      "description": "Stable identifier. Never reused or renumbered once shared.",
+      "type": "string",
+      "pattern": "^PRR-[0-9]{3}$"
+    },
+    "title": {
+      "description": "One line describing the issue, not the fix.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 120
+    },
+    "status": {
+      "description": "Lifecycle state of the finding.",
+      "type": "string",
+      "enum": [
+        "Open",
+        "In progress",
+        "Resolved",
+        "Accepted risk",
+        "Insufficient evidence",
+        "Out of scope"
+      ]
+    },
+    "review_area": {
+      "description": "The review area where the fix lives.",
+      "type": "string",
+      "enum": [
+        "Architecture",
+        "Codebase maintainability",
+        "Authentication and authorization",
+        "Data and privacy baseline",
+        "Reliability and recovery",
+        "Observability and operations",
+        "Testing and release confidence",
+        "Cloud and third-party costs",
+        "Documentation and handover",
+        "AI-assisted development"
+      ]
+    },
+    "observation": {
+      "description": "What was seen. Neutral and verifiable, without adjectives or conclusions.",
+      "type": "string",
+      "minLength": 20
+    },
+    "evidence_ref": {
+      "description": "Reference into the evidence log, e.g. 'EV-03; src/api/export.ts:41-58'. Must contain at least one EV-## identifier.",
+      "type": "string",
+      "pattern": "EV-[0-9]{2}"
+    },
+    "interpretation": {
+      "description": "What the reviewer believes it means, stated as belief, including what was not verified.",
+      "type": "string",
+      "minLength": 20
+    },
+    "affected_capability": {
+      "description": "The product or business capability at stake, in the founder's language.",
+      "type": "string",
+      "minLength": 5
+    },
+    "likelihood": {
+      "description": "Qualitative likelihood over the next 6-12 months on the current trajectory.",
+      "type": "string",
+      "enum": ["Rare", "Unlikely", "Possible", "Likely", "Almost certain"]
+    },
+    "impact": {
+      "description": "Qualitative business consequence if it happens.",
+      "type": "string",
+      "enum": ["Negligible", "Minor", "Moderate", "Major", "Severe"]
+    },
+    "priority": {
+      "description": "Derived from likelihood and impact, then adjusted by documented judgement.",
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low", "Informational"]
+    },
+    "confidence": {
+      "description": "How well the available evidence supports the finding.",
+      "type": "string",
+      "enum": ["High", "Medium", "Low"]
+    },
+    "recommended_action": {
+      "description": "A specific action, not a goal.",
+      "type": "string",
+      "minLength": 15
+    },
+    "timing": {
+      "description": "When to act. Keep the Now list short.",
+      "type": "string",
+      "enum": ["Now", "Next", "Later"]
+    },
+    "effort": {
+      "description": "Broad relative size: XS under half a day, S 1-2 days, M 3-10 days, L several weeks, XL a month or more.",
+      "type": "string",
+      "enum": ["XS", "S", "M", "L", "XL"]
+    },
+    "owner": {
+      "description": "Who will do it. A placeholder is acceptable; blank is not.",
+      "type": "string",
+      "minLength": 3
+    },
+    "verification": {
+      "description": "How anyone can confirm the fix worked.",
+      "type": "string",
+      "minLength": 15
+    },
+    "limitations": {
+      "description": "What remains unknown. Use 'None identified' only after thinking about it.",
+      "type": "string",
+      "minLength": 4
+    }
+  }
+}

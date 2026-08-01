@@ -1,0 +1,17 @@
+{
+  "name": "saas-production-readiness-review",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A methodology, templates, and validation checks for stage-appropriate technical review of early-stage SaaS products.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "npm run check:markdown && npm run check:links && npm run check:content && npm run check:register",
+    "check:markdown": "node scripts/check-markdown.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "check:register": "node scripts/validate-risk-register.mjs"
+  }
+}
