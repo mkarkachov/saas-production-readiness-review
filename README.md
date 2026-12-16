@@ -105,6 +105,14 @@ Then:
 
 7. Sequence the work in [`templates/remediation-roadmap.md`](./templates/remediation-roadmap.md).
 
+**If you want an AI coding agent to do a first pass on your own repository:**
+
+1. Clone this toolkit somewhere outside the product you want reviewed.
+2. Open your agent in the product repository and ask it to read [`skills/production-readiness-review/SKILL.md`](./skills/production-readiness-review/SKILL.md) from the toolkit and follow it.
+3. Answer its five context questions.
+
+The agent reads the repository without changing it, covers three of the ten areas, and writes an evidence log, findings, and a validated risk register. What it can and cannot tell you is set out in [`skills/README.md`](./skills/README.md).
+
 Copy templates to a working location outside this repository. The [`.gitignore`](./.gitignore) is set up to keep client material out, but the right place for it is somewhere else entirely — see [evidence handling](./docs/evidence-handling.md).
 
 ## Documentation
@@ -120,6 +128,7 @@ Copy templates to a working location outside this repository. The [`.gitignore`]
 | [Finding data model](./docs/finding-data-model.md) | Every field, every allowed value, and why |
 | [Review areas](./docs/review-areas/) | The ten lenses |
 | [Worked example](./examples/fictional-saas/) | A complete synthetic review |
+| [Agent skills](./skills/) | Instructions for an AI coding agent to run a read-only first pass |
 
 ## Three ideas the toolkit is built on
 
@@ -157,6 +166,7 @@ templates/       six deliverable templates with guidance comments
 examples/        one complete synthetic review
 schemas/         JSON Schema for the risk register
 scripts/         four validation scripts, no dependencies
+skills/          instructions for an AI coding agent to run a read-only review
 ```
 
 ## Author

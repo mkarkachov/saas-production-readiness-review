@@ -4,6 +4,17 @@ Notable changes to this toolkit. Format loosely follows [Keep a Changelog](https
 
 Version numbers describe the maturity of the methodology, not a released software product.
 
+## [Unreleased]
+
+### Added
+
+- **Agent skill.** Instructions for an AI coding agent to run a read-only first pass over a repository in three review areas and write an evidence log, findings, and a validated risk register ([`skills/`](./skills/)).
+
+### Changed
+
+- **Register validator.** A file argument is now resolved against the current working directory, so a register outside this repository can be validated by its own path.
+- **Markdown check.** A YAML front matter block at the top of a file is skipped.
+
 ## [0.1.0] - 2026-12-17
 
 First tagged version. The repository has been public since 2026-08-01.

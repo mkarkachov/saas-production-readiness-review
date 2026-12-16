@@ -7,7 +7,9 @@
  * Usage:
  *   node scripts/validate-risk-register.mjs [file...]
  *
- * With no arguments it validates the template and the worked example.
+ * With no arguments it validates the template and the worked example. A file
+ * argument is resolved against the current working directory, so a register
+ * kept outside this repository can be validated by its own path.
  *
  * Zero runtime dependencies on purpose. The schema support implemented here is a
  * deliberate subset of JSON Schema: type, required, additionalProperties, enum,
@@ -18,7 +20,7 @@
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(scriptDir, '..');
@@ -309,9 +311,9 @@ function truncate(value) {
   return value.length > 60 ? `${value.slice(0, 57)}...` : value;
 }
 
-function validateFile(path, schema) {
-  const absolute = join(repoRoot, path);
-  const label = relative(repoRoot, absolute);
+function validateFile(absolute, schema) {
+  const inRepo = relative(repoRoot, absolute);
+  const label = inRepo.startsWith('..') ? absolute : inRepo;
   let rows;
 
   try {
@@ -364,7 +366,10 @@ function validateFile(path, schema) {
 
 function main() {
   const files = process.argv.slice(2);
-  const targets = files.length > 0 ? files : DEFAULT_FILES;
+  const targets =
+    files.length > 0
+      ? files.map((file) => resolve(process.cwd(), file))
+      : DEFAULT_FILES.map((file) => join(repoRoot, file));
   const schema = JSON.parse(readFileSync(join(repoRoot, 'schemas/risk-register.schema.json'), 'utf8'));
 
   let failed = false;

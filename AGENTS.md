@@ -64,6 +64,8 @@ The example is a system, not a set of documents. If you change a finding, update
 
 The register must also stay consistent with [`docs/finding-data-model.md`](./docs/finding-data-model.md) and the grid in [`docs/prioritization-model.md`](./docs/prioritization-model.md). If you change allowed values in one place, change the schema, the docs, and the validator together.
 
+The agent skill under `skills/` refers to the methodology, the data model, the templates, and the three review areas by path and by section name. If you rename or move any of them, update the skill in the same change.
+
 ## Technical rules
 
 - **No runtime dependencies.** The validation scripts use the Node standard library only. Do not add a package, a linter, a test framework, or a build step. If a check needs a dependency, argue for it first — the answer is usually to write twenty lines instead.

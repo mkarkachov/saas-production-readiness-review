@@ -8,6 +8,9 @@
  *   - fenced code blocks are closed
  *   - table rows have a consistent number of columns
  *
+ * A YAML front matter block at the very top of a file is metadata, not body
+ * content, and is skipped. Agent skill files need one.
+ *
  * Repeated headings are deliberately allowed: the findings documents reuse
  * "Observation", "Evidence", and so on for every finding, and GitHub disambiguates
  * the anchors with a numeric suffix. scripts/check-links.mjs resolves them the same
@@ -76,8 +79,19 @@ for (const file of files) {
   let inHtmlComment = false;
   let tableColumns = null;
 
+  // Front matter runs from a first line of `---` to the next line of `---`.
+  let frontMatterEnd = -1;
+  if (lines[0]?.text.trim() === '---') {
+    frontMatterEnd = lines.findIndex((l, i) => i > 0 && l.text.trim() === '---');
+    if (frontMatterEnd === -1) {
+      errors.push(`${label}:1: front matter block is not closed`);
+    }
+  }
+
   for (const [index, line] of lines.entries()) {
     const at = `${label}:${index + 1}`;
+
+    if (index <= frontMatterEnd) continue;
 
     if (line.inFence) {
       tableColumns = null;
