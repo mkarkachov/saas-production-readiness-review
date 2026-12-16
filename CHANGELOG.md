@@ -4,9 +4,9 @@ Notable changes to this toolkit. Format loosely follows [Keep a Changelog](https
 
 Version numbers describe the maturity of the methodology, not a released software product.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-17
 
-Initial construction of the toolkit. Not yet reviewed for public release by the owner.
+First tagged version. The repository has been public since 2026-08-01.
 
 ### Added
 
