@@ -2,7 +2,7 @@
 
 A practical toolkit for reviewing whether an early-stage SaaS product is in good enough technical shape for what its founder is about to do next — launch, hire, sign a bigger customer, or hand it over.
 
-Independent technical review and practical guidance for AI-built SaaS products. If your product works, has users, and was built quickly — by you with an AI assistant, by a contractor, or by a small team — this is a structure for finding out what is actually risky, what is normal for your stage, and what to fix first.
+If your product works, has users, and was built quickly — by you with an AI assistant, by a contractor, or by a small team — this is a structure for finding out what is actually risky, what is normal for your stage, and what to fix first.
 
 ## Who this is for
 

@@ -26,6 +26,10 @@ Initial construction of the toolkit. Not yet reviewed for public release by the 
 - **Repository rules for coding agents** ([`AGENTS.md`](./AGENTS.md)) and a disclaimer ([`DISCLAIMER.md`](./DISCLAIMER.md)).
 - **Path-based mixed licensing:** CC BY 4.0 for content and MIT for the technical paths defined in [`LICENSE`](./LICENSE).
 
+### Changed
+
+- **README.** Removed the opening sentence that read as a service offer. The toolkit is a public methodology, not an engagement on sale.
+
 ### Deliberately not included
 
 - Any numeric readiness score.
